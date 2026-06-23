@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>myst</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        font-family: monospace;
+        color: #00ff66;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .box {
+        width: 360px;
+        background: #000;
+        border: 1px solid #111;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 30px;
+        transition: 0.2s;
+    }
+
+    .box:hover {
+        box-shadow: 0 0 25px #00ff66;
+        border-color: #00ff66;
+    }
+
+    .pfp {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto;
+        border: 2px solid #111;
+    }
+
+    .pfp img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .name {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 18px;
+        color: #00ff66;
+    }
+
+    .messages {
+        height: 200px;
+        overflow-y: auto;
+        padding: 10px;
+        border: 1px solid #111;
+        margin-bottom: 10px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        background: #000;
+        border: 1px solid #111;
+        color: #00ff66;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #00ff66;
+        box-shadow: 0 0 10px #00ff66;
+    }
+
+    .footer {
+        margin-top: 60px;
+        margin-bottom: 20px;
+        font-size: 12px;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- TOP BOX -->
+<div class="box">
+    <div class="pfp">
+        <img src="https://images.stockcake.com/public/0/7/7/07700c60-d501-407a-bfc3-5175353712fb_medium/mysterious-anime-boy-stockcake.jpg" />
+    </div>
+    <div class="name">myst</div>
+</div>
+
+<!-- CHAT BOX -->
+<div class="box">
+    <div class="messages" id="messages"></div>
+    <input id="input" placeholder="..." />
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    agam hacker version
+</div>
+
+<script>
+const input = document.getElementById("input");
+const messages = document.getElementById("messages");
+
+input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        const text = input.value;
+        if (!text) return;
+
+        const msg = document.createElement("div");
+        msg.textContent = text;
+
+        messages.appendChild(msg);
+        input.value = "";
+        messages.scrollTop = messages.scrollHeight;
+    }
+});
+</script>
+
+</body>
+</html>
